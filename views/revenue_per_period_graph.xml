@@ -1,0 +1,27 @@
+<odoo>
+    <record id="view_revenue_per_period_graph" model="ir.ui.view">
+        <field name="name">account.revenue.per.period.graph</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <graph string="Revenue per Period" type="bar">
+                <field name="amount_total" type="measure"/>
+                <field name="invoice_date" type="col"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_revenue_per_period" model="ir.actions.act_window">
+        <field name="name">Revenue per Period</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">graph</field>
+        <field name="domain">[('move_type','=','out_invoice')]</field>
+    </record>
+
+    <menuitem
+            id="menu_revenue_per_period"
+            name="Revenue per Period"
+            parent="clinic_dashboard_menu"
+            action="action_revenue_per_period"
+            sequence="3"
+    />
+</odoo>

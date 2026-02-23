@@ -1,0 +1,81 @@
+<odoo>
+    <record id="clinic_appointments_view_tree" model="ir.ui.view">
+        <field name="name">clinic appointments tree</field>
+        <field name="model">clinic.appointments</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="appointment_datetime"/>
+                <field name="duration"/>
+                <field name="end_datetime"/>
+                <field name="billing_ids"/>
+                <field name="state"/>
+            </tree>
+
+        </field>
+    </record>
+
+
+    <record id="clinic_appointments_view_form" model="ir.ui.view">
+        <field name="name">clinic_appointments form</field>
+        <field name="model">clinic.appointments</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate_bill" type="object" string="Generate Bill" class="btn-primary"/>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                            modifiers='{"invisible":[["state","!=","draft"]]}'/>
+                    <button name="action_start" type="object" string="Start" class="btn-warning"
+                            modifiers='{"invisible":[["state","!=","confirmed"]]}'/>
+                    <button name="action_done" type="object" string="Done" class="btn-success"
+                            modifiers='{"invisible":[["state","!=","in_progress"]]}'/>
+                    <button name="action_cancel" type="object" string="Cancel" class="btn-danger"
+                            modifiers='{"invisible":[["state","in",["done","cancelled"]]]}'/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group string="Patient Info">
+                            <field name="patient_id"/>
+                        </group>
+                        <group string="Doctor Info">
+                            <field name="doctor_id" domain="[('active','=',True)]"/>
+                        </group>
+                        <group string="Appointment Details">
+                            <field name="appointment_datetime"/>
+                            <field name="duration"/>
+                            <field name="end_datetime" readonly="1"/>
+                        </group>
+                        <group string="Billing">
+                            <field name="billing_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="clinic_appointments_action" model="ir.actions.act_window">
+        <field name="name">Clinic appointments</field>
+        <field name="res_model">clinic.appointments</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <menuitem
+            id="clinic_appointments_menu_item"
+            name="Appointments"
+            parent="appointments_menu"
+            action="clinic_appointments_action"
+    />
+
+
+</odoo>

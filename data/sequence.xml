@@ -1,0 +1,10 @@
+<odoo>
+    <data>
+        <record id="clinic_sequence" model="ir.sequence">
+            <field name="name">Clinic Seq.</field>
+            <field name="code">clinic_seq</field>
+            <field name="prefix">CMS</field>
+            <field name="padding">8</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,67 @@
+<odoo>
+    <record id="clinic_billing_view_tree" model="ir.ui.view">
+        <field name="name">clinic billing tree</field>
+        <field name="model">clinic.billing</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="appointment_id"/>
+                <field name="patient_id"/>
+                <field name="doctor_fee"/>
+                <field name="extra_services"/>
+                <field name="total_amount"/>
+                <field name="payment_status"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="clinic_billing_view_form" model="ir.ui.view">
+        <field name="name">clinic_billing form</field>
+        <field name="model">clinic.billing</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <header>
+                        <button name="action_convert_to_invoice"
+                                type="object"
+                                string="Convert to Invoice"
+                                class="btn-primary"
+                                modifiers="{'invisible': [['invoice_id','!=',False]]}"
+                        />
+
+                    </header>
+                    <group>
+                        <field name="appointment_id"/>
+                        <field name="patient_id"/>
+                        <field name="doctor_fee"/>
+                        <field name="extra_services"/>
+                        <field name="total_amount"/>
+                        <field name="payment_status"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+
+    <record id="clinic_billing_action" model="ir.actions.act_window">
+        <field name="name">Clinic Billing</field>
+        <field name="res_model">clinic.billing</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <menuitem
+            id="clinic_billing_menu_item"
+            name="Billing"
+            parent="clinic_billing_menu"
+            action="clinic_billing_action"
+    />
+
+
+</odoo>

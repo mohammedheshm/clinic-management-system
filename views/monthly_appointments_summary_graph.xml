@@ -1,0 +1,25 @@
+<odoo>
+    <record id="view_monthly_appointments_graph" model="ir.ui.view">
+        <field name="name">clinic.monthly.appointments.graph</field>
+        <field name="model">clinic.appointments</field>
+        <field name="arch" type="xml">
+            <graph string="Monthly Appointments Summary" type="bar">
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_monthly_appointments_graph" model="ir.actions.act_window">
+        <field name="name">Monthly Appointments Summary</field>
+        <field name="res_model">clinic.appointments</field>
+        <field name="view_mode">graph</field>
+        <field name="context">{'group_by': ['appointment_datetime:month']}</field>
+    </record>
+    <menuitem
+            id="menu_monthly_appointments"
+            name="Monthly Appointments Summary"
+            parent="clinic_dashboard_menu"
+            action="action_monthly_appointments_graph"
+            sequence="4"
+    />
+</odoo>

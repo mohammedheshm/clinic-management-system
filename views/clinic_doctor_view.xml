@@ -1,0 +1,68 @@
+<odoo>
+    <record id="clinic_doctor_view_tree" model="ir.ui.view">
+        <field name="name">clinic doctor tree</field>
+        <field name="model">clinic.doctor</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="specialty"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="working_hours"/>
+                <field name="consultation_fee"/>
+                <field name="active"/>
+                <field name="user_id"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="clinic_doctor_view_form" model="ir.ui.view">
+        <field name="name">clinic_doctor form</field>
+        <field name="model">clinic.doctor</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Basic Information">
+                            <field name="name"/>
+                            <field name="specialty"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="Contact">
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+                        <group string="Work Info">
+                            <field name="working_hours"/>
+                            <field name="consultation_fee"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+
+    <record id="clinic_doctor_action" model="ir.actions.act_window">
+        <field name="name">Clinic Doctor</field>
+        <field name="res_model">clinic.doctor</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <menuitem
+            id="clinic_doctor_menu_item"
+            name="Doctors"
+            parent="doctor_menu"
+            action="clinic_doctor_action"
+    />
+
+
+</odoo>

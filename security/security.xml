@@ -1,0 +1,93 @@
+<odoo>
+
+    <record id="clinic_management_system_category" model="ir.module.category">
+        <field name="name">clinic management system</field>
+    </record>
+
+    <record id="doctor_group" model="res.groups">
+        <field name="name">Doctor</field>
+        <field name="category_id" ref="clinic_management_system.clinic_management_system_category"/>
+    </record>
+
+    <record id="clinic_user_group" model="res.groups">
+        <field name="name">Clinic User</field>
+        <field name="category_id" ref="clinic_management_system.clinic_management_system_category"/>
+    </record>
+
+
+    <record id="clinic_doctor_admin_group" model="res.groups">
+        <field name="name">Doctor Admin</field>
+        <field name="category_id" ref="clinic_management_system.clinic_management_system_category"/>
+    </record>
+
+    <record id="model_clinic_appointments" model="ir.model">
+        <field name="name">Appointments</field>
+        <field name="model">clinic.appointments</field>
+    </record>
+
+
+    <!-- Doctor sees only their Medical Records -->
+    <record id="medical_record_doctor_rule" model="ir.rule">
+        <field name="name">Doctor: Own Medical Records</field>
+        <field name="model_id" ref="model_clinic_medical_record"/>
+        <field name="domain_force">[('doctor_id.user_id','=',user.id)]</field>
+        <field name="groups" eval="[(4, ref('clinic_management_system.doctor_group'))]"/>
+    </record>
+
+
+    <!-- Doctor sees only their Appointments -->
+    <record id="appointment_doctor_rule" model="ir.rule">
+        <field name="name">Doctor: Own Appointments</field>
+        <field name="model_id" ref="model_clinic_appointments"/>
+        <field name="domain_force">[('doctor_id.user_id','=',user.id)]</field>
+        <field name="groups" eval="[(4, ref('clinic_management_system.doctor_group'))]"/>
+    </record>
+
+
+    <!-- Doctor Admin sees all Appointments -->
+    <record id="appointment_doctor_admin_rule" model="ir.rule">
+        <field name="name">Doctor Admin: All Appointments</field>
+        <field name="model_id" ref="model_clinic_appointments"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+        <field name="groups" eval="[(4, ref('clinic_management_system.clinic_doctor_admin_group'))]"/>
+    </record>
+
+
+    <!-- Clinic User sees all Patients -->
+    <record id="clinic_user_patient_rule" model="ir.rule">
+        <field name="name">Clinic User: All Patients</field>
+        <field name="model_id" ref="model_clinic_patient"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+        <field name="groups" eval="[(4, ref('clinic_management_system.clinic_user_group'))]"/>
+    </record>
+
+
+    <!-- Clinic User: can access all billing -->
+    <record id="clinic_billing_user_rule" model="ir.rule">
+        <field name="name">Clinic User: All Billing</field>
+        <field name="model_id" ref="model_clinic_billing"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+        <field name="groups" eval="[(4, ref('clinic_management_system.clinic_user_group'))]"/>
+    </record>
+
+
+    <!-- Doctor: can see his own billing -->
+    <record id="billing_doctor_rule" model="ir.rule">
+        <field name="name">Doctor: Own Billing</field>
+        <field name="model_id" ref="model_clinic_billing"/>
+        <field name="domain_force">[('appointment_id.doctor_id.user_id','=',user.id)]</field>
+        <field name="groups" eval="[(4, ref('clinic_management_system.doctor_group'))]"/>
+    </record>
+
+
+    <!-- Doctor Admin: cannot see any billing -->
+    <record id="clinic_billing_doctor_admin_rule" model="ir.rule">
+        <field name="name">Doctor Admin: No Billing Access</field>
+        <field name="model_id" ref="model_clinic_billing"/>
+        <field name="domain_force">[(0,'=',1)]</field>
+        <field name="groups" eval="[(4, ref('clinic_management_system.clinic_doctor_admin_group'))]"/>
+    </record>
+
+
+
+</odoo>

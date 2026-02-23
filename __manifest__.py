@@ -1,0 +1,28 @@
+{
+    'name': "Clinic Management System",
+    'author': "Mohammed Hesham",
+    'category': '',
+    'version': '17.0.0.1.0',
+    'depends': ['base', 'contacts', 'account'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/sequence.xml',
+        'views/cms_menu.xml',
+        'views/clinic_patient_view.xml',
+        'views/clinic_doctor_view.xml',
+        'views/clinic_appointments.xml',
+        'views/clinic_medical_record_view.xml',
+        'views/clinic_billing_view.xml',
+        'views/patient_count_graph.xml',
+        'views/appointments_per_doctor_graph.xml',
+        'views/revenue_per_period_graph.xml',
+        'views/monthly_appointments_summary_graph.xml',
+        'reports/patient_report.xml',
+        'reports/appointments_report.xml',
+        'reports/billing_report.xml',
+        'reports/doctor_summary_report.xml',
+    ],
+
+    'application': True,
+}

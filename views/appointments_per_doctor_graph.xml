@@ -1,0 +1,26 @@
+<odoo>
+    <record id="view_appointments_per_doctor_graph" model="ir.ui.view">
+        <field name="name">clinic.appointments.per.doctor.graph</field>
+        <field name="model">clinic.appointments</field>
+        <field name="arch" type="xml">
+            <graph string="Appointments per Doctor" type="bar">
+                <field name="id" type="measure"/>
+                <field name="doctor_id" type="col"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_appointments_per_doctor" model="ir.actions.act_window">
+        <field name="name">Appointments per Doctor</field>
+        <field name="res_model">clinic.appointments</field>
+        <field name="view_mode">graph</field>
+    </record>
+
+    <menuitem
+            id="menu_appointments_per_doctor"
+            name="Appointments per Doctor"
+            parent="clinic_dashboard_menu"
+            action="action_appointments_per_doctor"
+            sequence="2"
+    />
+</odoo>
