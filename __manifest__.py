@@ -3,7 +3,7 @@
     'author': "Mohammed Hesham",
     'category': '',
     'version': '17.0.0.1.0',
-    'depends': ['base', 'contacts', 'account'],
+    'depends': ['base', 'contacts', 'account', 'sale_management'],
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
@@ -18,6 +18,7 @@
         'views/appointments_per_doctor_graph.xml',
         'views/revenue_per_period_graph.xml',
         'views/monthly_appointments_summary_graph.xml',
+        'views/sale_order_view.xml',
         'reports/patient_report.xml',
         'reports/appointments_report.xml',
         'reports/billing_report.xml',

@@ -1,0 +1,38 @@
+<odoo>
+    <record id="view_sale_order_inherit_approval" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.approval</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//header" position="inside">
+                <button name="action_submit_approval"
+                        string="Submit for Approval"
+                        type="object"
+                        class="btn-primary"
+                        invisible="approval_state != 'draft'"/>
+
+                <button name="action_approve"
+                        string="Approve"
+                        type="object"
+                        class="btn-success"
+                        invisible="approval_state != 'under_approval'"/>
+
+                <button name="action_reject"
+                        string="Reject"
+                        type="object"
+                        class="btn-danger"
+                        invisible="approval_state != 'under_approval'"/>
+            </xpath>
+
+            <xpath expr="//sheet/group" position="inside">
+                <group string="Approval Info">
+                    <field name="approval_state"/>
+                    <field name="approval_note"/>
+                    <field name="sales_region"/>
+                    <field name="is_approved"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
