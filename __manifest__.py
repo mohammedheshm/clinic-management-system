@@ -19,6 +19,7 @@
         'views/revenue_per_period_graph.xml',
         'views/monthly_appointments_summary_graph.xml',
         'views/sale_order_view.xml',
+        'views/account_move_inherit_view.xml',
         'reports/patient_report.xml',
         'reports/appointments_report.xml',
         'reports/billing_report.xml',
